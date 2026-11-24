@@ -48,6 +48,37 @@
 // player color
 #define COLOR_PLAYER 0x11ff11
 
+// NETWORK CONDITION SIMULATION (used by network.c)
+// applied to incoming remote-player updates so the sync modes
+// (no smoothing / interpolation / extrapolation / exponential)
+// can be tested under bad network conditions on localhost
+
+//1 = simulate bad network, 0 = deliver packets immediately
+#define NETSIM_ENABLED 1
+
+//fixed one way delay added to every incoming packet (ms)
+#define NETSIM_LATENCY_MS 100
+
+//random +/- variation added on top of latency (ms)
+//each packet gets a delay of LATENCY + random(-JITTER +JITTER)
+#define NETSIM_JITTER_MS 30
+
+//chance (0-100) that an incoming state packet is dropped
+#define NETSIM_PACKET_LOSS_PERCENT 5
+
+//0 = packets are always delivered in order (jitter can't reorder them)
+//1 = jitter may reorder packets
+#define NETSIM_ALLOW_REORDER 0
+
+//seed for the simulator random numbers (same seed = repeatable test)
+#define NETSIM_RANDOM_SEED 12345
+
+//1 = print dropped / delayed packet info to the console
+#define NETSIM_LOG 1
+
+//max packets waiting for delivery; extras are dropped
+#define NETSIM_QUEUE_SIZE 256
+
 // player struct
 typedef struct {
     float x;

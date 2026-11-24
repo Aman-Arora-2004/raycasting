@@ -23,7 +23,7 @@ const PORT = 8081;
 const MAX_PLAYERS = 5;
 
 // set to false to stop printing every position update
-const LOG_STATE = true;
+const LOG_STATE = false;
 
 const server = new WebSocket.Server({
     port: PORT
@@ -63,7 +63,17 @@ server.on("connection", (socket) => {
     socket.on("message", (data) => {
 
         const message = data.toString();
-
+        
+        //log lines sent by the client's network simulator
+        //print them here and do NOT forward them to other players
+        if (message.startsWith("LOG|"))
+        {
+            console.log(
+                `[NetSim][Player ${playerId}] ${message.slice(4)}`
+            );
+            return;
+        }
+        
         /*
          * Expected:
          * STATE|x|y|angle
